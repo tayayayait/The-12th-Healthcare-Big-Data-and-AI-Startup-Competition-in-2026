@@ -23,7 +23,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-border bg-card lg:flex"
         aria-label="주 내비게이션"
       >
-        <div className="flex h-16 items-center gap-2 border-b border-border px-4">
+        <Link
+          to="/"
+          aria-label="Go to OncoGuide AI home"
+          className="flex h-16 items-center gap-2 border-b border-border px-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        >
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <Stethoscope className="h-4 w-4" />
           </div>
@@ -31,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="text-[15px] font-bold leading-tight">OncoGuide AI</div>
             <div className="text-[11px] text-muted-foreground">의사결정 보조</div>
           </div>
-        </div>
+        </Link>
         <nav className="flex-1 overflow-y-auto py-3">
           {NAV.map((item) => {
             const Icon = item.icon;
