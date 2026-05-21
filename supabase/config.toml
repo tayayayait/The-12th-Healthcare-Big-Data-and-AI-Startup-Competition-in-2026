@@ -1,0 +1,26 @@
+project_id = "vxayqavhrjjkdfalukft"
+
+[functions.integrations-status]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/integrations-status/index.ts"
+
+[functions.structure-patient]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/structure-patient/index.ts"
+
+[functions.analyze-patient]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/analyze-patient/index.ts"
+
+[functions.generate-report]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/generate-report/index.ts"
+
+[functions.search-literature]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/search-literature/index.ts"

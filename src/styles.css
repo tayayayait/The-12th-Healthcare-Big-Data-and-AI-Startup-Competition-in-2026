@@ -1,0 +1,209 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * OncoGuide AI Design System (상세서 §6)
+ * Colors stored as raw hex per spec; mapped to Tailwind tokens via @theme.
+ */
+
+@theme inline {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--text-inverse);
+  --color-secondary: var(--bg-muted);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-muted);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--bg-accent);
+  --color-accent-foreground: var(--primary);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--text-inverse);
+  --color-border: var(--border-subtle);
+  --color-input: var(--border-strong);
+  --color-ring: var(--primary);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --color-chart-1: var(--chart-teal);
+  --color-chart-2: var(--chart-blue);
+  --color-chart-3: var(--chart-amber);
+  --color-chart-4: var(--chart-red);
+  --color-chart-5: var(--chart-slate);
+
+  --color-sidebar: var(--bg-surface);
+  --color-sidebar-foreground: var(--text-primary);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--text-inverse);
+  --color-sidebar-accent: var(--bg-accent);
+  --color-sidebar-accent-foreground: var(--primary);
+  --color-sidebar-border: var(--border-subtle);
+  --color-sidebar-ring: var(--primary);
+
+  --font-sans:
+    "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui,
+    sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+:root {
+  --bg-page: #f7f9fb;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1f5f9;
+  --bg-accent: #e6f4f1;
+
+  --text-primary: #16202a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #d9e2ec;
+  --border-strong: #b6c2cf;
+
+  --primary: #0f766e;
+  --primary-hover: #0b5f59;
+  --primary-soft: #ccfbf1;
+
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  --chart-teal: #0f766e;
+  --chart-blue: #2563eb;
+  --chart-amber: #d97706;
+  --chart-red: #dc2626;
+  --chart-slate: #64748b;
+}
+
+.dark {
+  /* Dark mode not in spec; keep readable fallback */
+  --bg-page: #0f1419;
+  --bg-surface: #16202a;
+  --bg-muted: #1e293b;
+  --bg-accent: #134e4a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #334155;
+  --border-strong: #475569;
+}
+
+@layer base {
+  @font-face {
+    font-family: "Pretendard Variable";
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2")
+      format("woff2-variations");
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── §6.3 간격 체계 (Spacing Tokens) ── */
+  :root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+  }
+
+  /* ── §6.2 타입 스케일 (Type Scale) ── */
+  .type-page-title { font-size: 24px; line-height: 32px; font-weight: 700; }
+  .type-section-title { font-size: 18px; line-height: 26px; font-weight: 700; }
+  .type-card-title { font-size: 15px; line-height: 22px; font-weight: 700; }
+  .type-body { font-size: 14px; line-height: 21px; font-weight: 500; }
+  .type-secondary { font-size: 13px; line-height: 19px; font-weight: 500; }
+  .type-meta { font-size: 12px; line-height: 18px; font-weight: 600; }
+  .type-number { font-size: 28px; line-height: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+  }
+
+  /* ── §6.4 레이아웃 그리드 ── */
+  .grid-dashboard {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  /* ── §7.1 버튼 포커스 (공통) ── */
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  /* ── §7.2 입력 포커스 ── */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+    outline: none;
+  }
+
+  /* ── §10 접근성 — reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ── §9 반응형 브레이크포인트 유틸리티 ── */
+  /* mobile: 0~767, tablet: 768~1023, desktop: 1024~1439, wide: 1440+ */
+  @media (max-width: 767px) {
+    .grid-dashboard {
+      grid-template-columns: 1fr;
+      padding: var(--space-4);
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .grid-dashboard {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+@import "./styles/report-print.css";
+@import "./styles/home-landing.css";

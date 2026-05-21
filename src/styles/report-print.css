@@ -1,0 +1,73 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: white;
+    color: black;
+  }
+
+  /* 사이드바, 네비게이션 숨김 */
+  nav, header:not(.report-header), aside, .print-hide {
+    display: none !important;
+  }
+
+  /* 메인 콘텐츠 영역 리셋 */
+  main, .grid {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  /* 컨테이너 너비 확장 */
+  .report-container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* 배경색이나 테두리가 중요한 요소들 보존 */
+  .report-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 24px;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* 불필요한 그림자, 배경 제거 */
+  .bg-card {
+    background-color: transparent !important;
+  }
+  
+  /* 페이지 분할 방지 및 강제 분할 */
+  .page-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+  
+  .page-break-after {
+    page-break-after: always;
+    break-after: page;
+  }
+  
+  .break-inside-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* 텍스트 흑백(고대비) 최적화 */
+  h1, h2, h3, h4, h5, h6 {
+    color: black !important;
+  }
+
+  .text-muted-foreground {
+    color: #333 !important;
+  }
+}

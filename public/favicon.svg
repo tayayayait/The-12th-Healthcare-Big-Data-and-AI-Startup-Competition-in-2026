@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OncoGuide AI">
+  <rect width="64" height="64" rx="14" fill="#0B1220" />
+  <circle cx="28" cy="28" r="13" fill="#14B8A6" opacity="0.95" />
+  <path
+    d="M28 15a18 18 0 1 1 0 36"
+    fill="none"
+    stroke="#E0F2FE"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M31 39 43 27l8 8"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
